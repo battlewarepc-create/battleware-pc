@@ -1,0 +1,38 @@
+{% if request.design_mode %}
+  <bw-builder-lab data-prices="{{ section.settings.retail | escape }}">
+    {% for n in (0..5) %}
+      {% assign concept = 'bw-edition-' | append: n | append: '.webp' %}
+      <img hidden alt="" width="508" height="508" src="{{ concept | asset_url }}">
+    {% endfor %}
+  </bw-builder-lab>
+  <script src="{{ 'bw-builder-lab.js' | asset_url }}" defer></script>
+{% endif %}
+{% schema %}
+{
+  "name": "Battleware builder lab",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index",
+      "page",
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Editor only. Paste retail JSON from the private calculator. Never put costs here. No checkout."
+    },
+    {
+      "type": "textarea",
+      "id": "retail",
+      "label": "Retail prices in USD (JSON)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Battleware builder lab"
+    }
+  ]
+}
+{% endschema %}
