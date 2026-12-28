@@ -860,7 +860,7 @@
       "type": "bw-builder-lab",
       "name": "Battleware builder lab",
       "settings": {
-        "advisor": "https://battleware-advisor.onrender.com",
+        "advisor": "https://battleware-advisor.onrender.com/ask",
         "retail": ""
       }
     }
