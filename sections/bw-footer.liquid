@@ -1,0 +1,36 @@
+<div class="bw bw-foot">
+  <div class="bw-bound">
+    <div class="bw-foot-grid">
+      {% render 'bw-brand', mark: section.settings.mark %}
+      <nav aria-label="Footer">
+        <a href="{{ routes.root_url }}#editions">PC editions</a>
+        <a href="{{ routes.all_products_collection_url }}">Catalog</a>
+        <a href="{{ routes.root_url }}#craft">Our craft</a>
+        <a href="{{ section.settings.contact | default: '/pages/contact' | escape }}">Contact</a>
+      </nav>
+      <div>
+        <label for="bw-email">Get new edition announcements</label>
+        {% form 'customer', id: 'bw-news' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="bw-email">
+            <input id="bw-email" type="email" name="contact[email]" autocomplete="email" placeholder="Email address" required value="{{ form.email | escape }}">
+            <button type="submit" class="bw-icon" aria-label="Subscribe"><i class="bw-arrow"></i></button>
+          </div>
+          {% if form.posted_successfully? %}<p role="status">Thanks for signing up.</p>{% endif %}
+          {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        {% endform %}
+      </div>
+    </div>
+    {% render 'bw-region' %}
+    <div class="bw-small">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+      {% for policy in shop.policies %}
+        {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
+      {% endfor %}
+      <a href="#header-group" class="bw-top">Back to top ↑</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"Battleware footer","enabled_on":{"groups":["footer"]},"settings":[{"type":"image_picker","id":"mark","label":"Custom footer logo"},{"type":"url","id":"contact","label":"Contact page"}],"presets":[{"name":"Battleware footer"}]}
+{% endschema %}

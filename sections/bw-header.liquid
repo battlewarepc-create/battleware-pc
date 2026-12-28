@@ -1,0 +1,36 @@
+<header class="bw bw-head">
+  <div class="bw-bound bw-bar">
+    <button class="bw-icon bw-toggle" aria-label="Menu" aria-expanded="false" aria-controls="bw-nav" type="button"><i></i></button>
+    {% render 'bw-brand', mark: section.settings.mark %}
+    <nav id="bw-nav" aria-label="Main">
+      <a href="{{ routes.root_url }}" {% if request.page_type == 'index' %}aria-current="page"{% endif %}>Home</a>
+      <details class="bw-shop">
+        <summary>Gaming PCs <i></i></summary>
+        <div class="bw-sub">
+          <a href="{{ routes.root_url }}#editions">Explore editions</a>
+          <a href="{{ routes.all_products_collection_url }}">All products</a>
+          {% for link in section.settings.menu.links %}
+            {% unless link.url == routes.root_url or link.url == routes.all_products_collection_url or link.url == '/pages/contact' %}
+              <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+            {% endunless %}
+            {% for child in link.links %}
+              <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+              {% for item in child.links %}
+                <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+              {% endfor %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </details>
+      <a href="{{ routes.root_url }}#craft">Our craft</a>
+      <a href="{{ section.settings.contact | default: '/pages/contact' | escape }}">Contact</a>
+    </nav>
+    <div class="bw-tools">
+      {% render 'search', style: 'modal', display_style: 'icon' %}
+      {% render 'header-actions', section: section, customer_account_menu: 'customer-account-main-menu', display_style: 'icon' %}
+    </div>
+  </div>
+</header>
+{% schema %}
+{"name":"Battleware navigation","settings":[{"type":"image_picker","id":"mark","label":"Custom header logo"},{"type":"link_list","id":"menu","label":"Additional gaming PC links","default":"main-menu"},{"type":"url","id":"contact","label":"Contact page"}],"enabled_on":{"groups":["header"]},"presets":[{"name":"Battleware navigation"}]}
+{% endschema %}

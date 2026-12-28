@@ -1,0 +1,18 @@
+<section class="bw bw-craft" id="craft">
+  <div class="bw-bound bw-split">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.image.alt }}
+    {% else %}
+      <img loading="lazy" src="{{ 'bw-craft.webp' | asset_url }}" width="1200" height="800" alt="Detail of a hardline cooling tube and individually sleeved cables">
+    {% endif %}
+    <div>
+      <div class="bw-kicker"><i class="bw-slashes"></i>Our craft</div>
+      <h2 class="bw-title">{{ section.settings.title | escape }}</h2>
+      <p class="bw-body">{{ section.settings.copy | escape }}</p>
+      <a class="bw-cta" href="{{ section.settings.contact | default: '/pages/contact' | escape }}">Talk to us <i class="bw-arrow"></i></a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Battleware craft","limit":1,"settings":[{"type":"text","id":"title","label":"Heading","default":"Built around you."},{"type":"textarea","id":"copy","label":"Description","default":"Tell us which games you play, what’s on your desk, and where you want to take your setup. We’ll plan the build with you, from the cooling layout to the color of the cables."},{"type":"image_picker","id":"image","label":"Detail photo"},{"type":"url","id":"contact","label":"Contact page"}],"presets":[{"name":"Battleware craft"}]}
+{% endschema %}

@@ -1,0 +1,7 @@
+<a href="{{ routes.root_url }}" class="bw-logo" aria-label="Battleware home">
+  {% if mark != blank %}
+    {{ mark | image_url: width: 560 | image_tag: alt: 'Battleware', loading: 'eager' }}
+  {% else %}
+    <span aria-hidden="true" class="bw-mark"></span><span>Battleware</span>
+  {% endif %}
+</a>

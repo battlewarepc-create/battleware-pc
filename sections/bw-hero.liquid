@@ -1,0 +1,29 @@
+<section class="bw bw-hero">
+  {% if section.settings.art != blank %}
+    {{ section.settings.art | image_url: width: 2400 | image_tag: class: 'bw-scene', fetchpriority: 'high', widths: '800, 1280, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+  {% else %}
+    <img class="bw-scene" src="{{ 'bw-forge.webp' | asset_url }}" alt="" width="1923" height="818" fetchpriority="high">
+  {% endif %}
+  <div class="bw-bound bw-lead">
+    <div class="bw-kicker"><i class="bw-slashes"></i>{{ section.settings.eyebrow | escape }}</div>
+    <h1 class="bw-title">{{ section.settings.first | escape }}<strong>{{ section.settings.second | escape }}</strong></h1>
+    <p class="bw-body">{{ section.settings.copy | escape }}</p>
+    <div class="bw-links">
+      <a class="bw-cta" href="{{ section.settings.primary_url | default: '#editions' | escape }}">{{ section.settings.primary | escape }} <i class="bw-arrow"></i></a>
+      <a class="bw-cta bw-outline" href="{{ section.settings.secondary_url | default: '#craft' | escape }}">{{ section.settings.secondary | escape }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Battleware hero","limit":1,"settings":[
+{"type":"image_picker","id":"art","label":"Hero override","info":"Wide image with the PC on the right."},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Custom gaming PCs"},
+{"type":"text","id":"first","label":"Heading","default":"Forged for"},
+{"type":"text","id":"second","label":"Accent line","default":"Battle."},
+{"type":"textarea","id":"copy","label":"Introduction","default":"Handcrafted gaming PCs, built to order around the games you play and the way you play them."},
+{"type":"text","id":"primary","label":"Primary button","default":"Explore editions"},
+{"type":"url","id":"primary_url","label":"Primary link","info":"Defaults to Editions."},
+{"type":"text","id":"secondary","label":"Secondary button","default":"Our craft"},
+{"type":"url","id":"secondary_url","label":"Secondary link","info":"Defaults to Our craft."}
+],"presets":[{"name":"Battleware hero"}]}
+{% endschema %}

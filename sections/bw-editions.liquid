@@ -1,0 +1,57 @@
+<section id="editions" class="bw bw-editions" aria-label="PC editions">
+  <div class="bw-bound">
+    <div class="bw-heading">
+      <h2 class="bw-title"><i class="bw-slashes"></i>{{ section.settings.title | escape }}</h2>
+      <div class="bw-controls">
+        <button type="button" class="bw-icon" aria-label="Previous edition" data-move="-1"><i class="bw-arrow"></i></button>
+        <button type="button" class="bw-icon" aria-label="Next edition" data-move="1"><i class="bw-arrow"></i></button>
+      </div>
+    </div>
+    <div class="bw-rail" tabindex="0" role="region" aria-label="Edition gallery">
+      {% for block in section.blocks %}
+        {% assign fallback = 'bw-edition-' | append: block.settings.art | append: '.webp' %}
+        <article class="bw-card" {{ block.shopify_attributes }}>
+          <button type="button" class="bw-open" aria-haspopup="dialog" aria-controls="Edition-{{ block.id }}">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '500, 800, 1100', sizes: '(max-width: 740px) 85vw, 32vw', alt: '' }}
+            {% else %}
+              <img src="{{ fallback | asset_url }}" alt="" loading="lazy" width="508" height="508">
+            {% endif %}
+            <span class="bw-name"><span class="bw-title">{{ block.settings.title | escape }}</span><i class="bw-arrow"></i></span>
+          </button>
+          <dialog class="bw-modal" id="Edition-{{ block.id }}" aria-labelledby="Title-{{ block.id }}">
+            <button type="button" class="bw-icon bw-close" aria-label="Close edition" autofocus>×</button>
+            <div class="bw-detail">
+              <div class="bw-art"></div>
+              <div class="bw-note">
+                <div class="bw-kicker"><i class="bw-slashes"></i>{{ section.settings.legend | escape }}</div>
+                <h3 class="bw-title" id="Title-{{ block.id }}">{{ block.settings.title | escape }}</h3>
+                <p class="bw-body">{{ block.settings.description | escape }}</p>
+                {% if block.settings.url != blank %}
+                  <a class="bw-cta" href="{{ block.settings.url | escape }}">View system <i class="bw-arrow"></i></a>
+                {% else %}
+                  <a class="bw-cta" href="{{ section.settings.contact | default: '/pages/contact' | escape }}">Ask about this PC <i class="bw-arrow"></i></a>
+                {% endif %}
+              </div>
+            </div>
+          </dialog>
+        </article>
+      {% endfor %}
+    </div>
+    {% if section.settings.caption != blank %}<p class="bw-caption">{{ section.settings.caption | escape }}</p>{% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Battleware editions","limit":1,"max_blocks":12,"settings":[
+{"type":"text","id":"title","label":"Heading","default":"The editions"},
+{"type":"text","id":"legend","label":"Detail label","default":"Design concept"},
+{"type":"text","id":"caption","label":"Gallery note","default":"Concept renders. Final components and finishes may vary."},
+{"type":"url","id":"contact","label":"Contact page"}
+],"blocks":[{"type":"edition","name":"Edition","settings":[
+{"type":"text","id":"title","label":"Name","default":"Custom edition"},
+{"type":"textarea","id":"description","label":"Description"},
+{"type":"image_picker","id":"image","label":"Custom image"},
+{"type":"select","id":"art","label":"Included render","default":"0","options":[{"value":"0","label":"Founder's"},{"value":"1","label":"Valhalla"},{"value":"2","label":"Void"},{"value":"3","label":"Templar"},{"value":"4","label":"Vanguard"},{"value":"5","label":"Mythic"}]},
+{"type":"url","id":"url","label":"System link","info":"Leave blank to direct inquiries to Contact."}
+]}],"presets":[{"name":"Battleware editions","blocks":[{"type":"edition"}]}]}
+{% endschema %}
