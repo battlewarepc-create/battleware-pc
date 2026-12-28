@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -8,23 +17,22 @@
         "second": "Battle.",
         "copy": "Handcrafted gaming PCs, built to order around the games you play and the way you play them.",
         "primary": "Explore editions",
-        "secondary": "Our craft"
+        "primary_url": "",
+        "secondary": "Our craft",
+        "secondary_url": ""
       }
     },
     "editions": {
       "type": "bw-editions",
-      "settings": {
-        "title": "The editions",
-        "legend": "Design concept",
-        "caption": "Concept renders. Final components and finishes may vary."
-      },
       "blocks": {
         "edition0": {
           "type": "edition",
           "settings": {
             "title": "Founder’s",
             "description": "Satin black panels and warm gold lighting frame the hardware. The first Battleware design pairs a restrained exterior with a clear view of the build.",
-            "art": "0"
+            "art": "0",
+            "url": "",
+            "release": "auto"
           }
         },
         "edition1": {
@@ -32,7 +40,9 @@
           "settings": {
             "title": "Valhalla",
             "description": "Frosted silver, Nordic knotwork and glacial blue light take their cues from a fjord in winter.",
-            "art": "1"
+            "art": "1",
+            "url": "",
+            "release": "auto"
           }
         },
         "edition2": {
@@ -40,7 +50,9 @@
           "settings": {
             "title": "Void",
             "description": "Faceted black panels catch the glow of violet light. A deep-space palette for a darker desk.",
-            "art": "2"
+            "art": "2",
+            "url": "",
+            "release": "auto"
           }
         },
         "edition3": {
@@ -48,7 +60,9 @@
           "settings": {
             "title": "Templar",
             "description": "Ivory armor, crimson lighting and pointed arches bring a cathedral window to the front of the chassis.",
-            "art": "3"
+            "art": "3",
+            "url": "",
+            "release": "auto"
           }
         },
         "edition4": {
@@ -56,7 +70,9 @@
           "settings": {
             "title": "Vanguard",
             "description": "Matte gunmetal panels and sharp green light give this design its field-ready look.",
-            "art": "4"
+            "art": "4",
+            "url": "",
+            "release": "auto"
           }
         },
         "edition5": {
@@ -64,7 +80,9 @@
           "settings": {
             "title": "Mythic",
             "description": "Copper filigree and amber light trace a branching pattern across a dark chassis. The intricate front panel takes center stage.",
-            "art": "5"
+            "art": "5",
+            "url": "",
+            "release": "auto"
           }
         }
       },
@@ -75,13 +93,20 @@
         "edition3",
         "edition4",
         "edition5"
-      ]
+      ],
+      "settings": {
+        "title": "The editions",
+        "legend": "Design concept",
+        "caption": "Concept renders. Final components and finishes may vary.",
+        "contact": ""
+      }
     },
     "craft": {
       "type": "bw-craft",
       "settings": {
         "title": "Built around you.",
-        "copy": "Tell us which games you play, what’s on your desk, and where you want to take your setup. We’ll plan the build with you, from the cooling layout to the color of the cables."
+        "copy": "Tell us which games you play, what’s on your desk, and where you want to take your setup. We’ll plan the build with you, from the cooling layout to the color of the cables.",
+        "contact": ""
       }
     },
     "hero_hRhTz6": {
@@ -136,6 +161,7 @@
         "marquee_XmRqyc",
         "button_ybwxjf"
       ],
+      "disabled": true,
       "name": "t:names.hero_marquee",
       "settings": {
         "media_type_1": "image",
@@ -167,8 +193,7 @@
         "reflection_opacity": 75,
         "padding-block-start": 0,
         "padding-block-end": 40
-      },
-      "disabled": true
+      }
     },
     "section_JpEEkW": {
       "type": "section",
@@ -289,6 +314,7 @@
       "block_order": [
         "group_6iccQj"
       ],
+      "disabled": true,
       "name": "t:names.custom_section",
       "settings": {
         "content_direction": "row",
@@ -317,8 +343,7 @@
         "border_radius": 0,
         "padding-block-start": 40,
         "padding-block-end": 20
-      },
-      "disabled": true
+      }
     },
     "hero_pjNAy4": {
       "type": "hero",
@@ -444,6 +469,7 @@
       "block_order": [
         "group_hBqcgn"
       ],
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -475,8 +501,7 @@
         "reflection_opacity": 75,
         "padding-block-start": 72,
         "padding-block-end": 64
-      },
-      "disabled": true
+      }
     },
     "section_x8mrnx": {
       "type": "section",
@@ -639,6 +664,7 @@
         "text_eFMntb",
         "button_TmU98M"
       ],
+      "disabled": true,
       "name": "t:names.pull_quote",
       "settings": {
         "content_direction": "column",
@@ -667,8 +693,7 @@
         "border_radius": 0,
         "padding-block-start": 64,
         "padding-block-end": 64
-      },
-      "disabled": true
+      }
     },
     "media_with_content_7nKFKW": {
       "type": "media-with-content",
@@ -753,6 +778,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "t:names.editorial_jumbo_text",
       "settings": {
         "media_position": "right",
@@ -763,11 +789,11 @@
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "1785176188beb3ebea": {
       "type": "_blocks",
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -795,11 +821,11 @@
         "border_radius": 0,
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "blocks_3bGyUN": {
       "type": "_blocks",
+      "disabled": true,
       "name": "PC build configurator",
       "settings": {
         "content_direction": "column",
@@ -828,8 +854,14 @@
         "border_radius": 0,
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
+    },
+    "bw_builder_lab_XJXjJB": {
+      "type": "bw-builder-lab",
+      "name": "Battleware builder lab",
+      "settings": {
+        "retail": ""
+      }
     }
   },
   "order": [
@@ -842,6 +874,7 @@
     "section_x8mrnx",
     "media_with_content_7nKFKW",
     "1785176188beb3ebea",
-    "blocks_3bGyUN"
+    "blocks_3bGyUN",
+    "bw_builder_lab_XJXjJB"
   ]
 }
