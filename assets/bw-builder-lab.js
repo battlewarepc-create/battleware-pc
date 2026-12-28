@@ -9,11 +9,11 @@
   board:['Motherboard', [['Strix B860-F','Gaming WiFi · ATX',[1,2,3,4]],['Strix Z890-F','Gaming WiFi · ATX',[1,2,3,4,5]],['Maximus Z890 Hero','ATX',[1,2,5,6]]]],
   memory:['Memory', [32,48,64,96].map(n=>[n+' GB','2 × '+n/2+' GB'])],
   supply:['Power supply', [650,750,850,1000,1200,1600].map(n=>[n+' W','',n])],
-  drives:['M.2 drives', [1,2,3,4,5].map(n=>[String(n), ''])]
+  os:['Windows', [['Windows 11 Home',''],['Windows 11 Pro','']]], drives:['NVMe storage',[]]
  };
- const headings={edition:'Choose your edition',gpu:'NVIDIA GeForce',cpu:'Intel Core',board:'ASUS ROG',memory:'DDR5 memory',supply:'Power supply',drives:'NVMe drive count'};
- const desc={edition:'Concept finishes',gpu:'RTX 50 Series',cpu:'LGA1851',board:'ATX only',memory:'Two-module kits',supply:'Reference filter',drives:'Preserve GPU slot at x16'};
- const defaults={edition:0,gpu:5,cpu:1,board:1,memory:2,supply:2,drives:2};
+ const headings={edition:'Choose your edition',gpu:'NVIDIA GeForce',cpu:'Intel Core',board:'ASUS ROG',memory:'DDR5 memory',supply:'Power supply',os:'Operating system',drives:'NVMe storage'};
+ const desc={edition:'Concept finishes',gpu:'RTX 50 Series',cpu:'LGA1851',board:'ATX only',memory:'Two-module kits',supply:'Reference filter',os:'Installed on C:',drives:''};
+ const defaults={edition:0,gpu:5,cpu:1,board:1,memory:2,supply:2,os:0};
  function evaluate(s) {
    const floor=groups.gpu[1][s.gpu][2];
    const slots=groups.board[1][s.board][2];
@@ -85,8 +85,108 @@
    let retail={};
    try{retail=JSON.parse(this.dataset.prices||'{}')||{}}catch{retail={}}
    const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
-   const ids=()=>['base',...['gpu','board','cpu','memory','supply'].map(k=>k+s[k]),...Array(s.drives+1).fill('ssd')];
-   const price=()=>{const values=ids().map(key=>retail[key]);return values.every(v=>Number.isFinite(v)&&v>0&&v<10000000)?values.reduce((acc,v)=>acc+Math.round(v*100),0)/100:null};
+   const models=['WD_BLACK SN850X','Samsung 990 EVO Plus'];
+   const catalog=models.flatMap((model,m)=>[1,2,4].map(tb=>({id:(m?'evo':'wd')+tb,model,tb,label:model+' · '+tb+' TB'})));
+   const disk=id=>catalog.find(d=>d.id===id);
+   let chosen=['wd1','','','','',''], keepCard=false, lastBoard='', notice='';
+   const area=$('#drives');
+   area.innerHTML=`<style>
+    #os .options{grid-template-columns:1fr 1fr}
+    .bay{border:1px solid #30323a;padding:15px;background:#15161b;margin-top:10px;border-radius:5px}
+    .bay.boot{border-left:3px solid #ec2830}
+    .bay.locked{background:#101115;border-style:dashed;color:#92969f}
+    .bay .row{gap:7px;flex-wrap:wrap}
+    .bay select{display:block;width:100%;font:inherit;background:#0b0c10;color:#fff;border:1px solid #525460;padding:11px 7px;margin-top:6px;border-radius:3px;min-width:0}
+    .bay select:disabled{color:#90919a;border-color:#34363e}
+    .bay label{font-size:13px;min-width:0;color:#dedee3}
+    .bay .pick{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+    .bay .remove{color:#c9cbd2;font-size:12px;text-decoration:underline}
+    .bay .add{background:#292b32;border-radius:3px;padding:8px 14px;font-size:13px}
+    .bay .add:hover{background:#42454c}
+    .bay .add:disabled{opacity:.55;cursor:default}
+    .bay .ret{font-size:13px;color:#f8c480}
+    #drives .notice{color:#ffc786;margin-top:10px}#drives #reserve{accent-color:#e72431}
+    #drives .guard{margin-top:12px;font-size:13px;display:block}#drives .guard[hidden]{display:none}
+    .locked small{color:#999da6}.bay small{text-align:left}
+    @media(max-width:600px){.bay .pick{grid-template-columns:1fr}.bay select{font-size:16px}.bay{padding:12px}}
+    </style>
+    <div class="row"><h3>NVMe storage</h3><small id="usage"></small></div>
+    <p class="note"></p>
+    <label class="guard" hidden><input id="reserve" type="checkbox"> Reserve the secondary PCIe slot for an expansion card</label>
+    <div class="notice" role="status"></div><div class="bays"></div>`;
+   const activeSlots=()=>evaluate(s).slots.filter(n=>!(s.board===0&&keepCard&&n===4));
+   const available=(d,i)=>{
+     const n=retail.stock==null?6:retail.stock[d.id];
+     return Number.isInteger(n)&&n>chosen.filter((v,j)=>v===d.id&&i!==j).length;
+   };
+   const pickable=i=>catalog.filter(d=>available(d,i));
+   const retailText=k=>Number.isFinite(retail[k])&&retail[k]>0?usd(retail[k]):'Price pending';
+   function renderStorage(){
+     const slots=activeSlots(),prev=chosen.slice(),focus=root.activeElement,focusKey=focus?.dataset?.control;
+     const boardKey=s.board+'-'+keepCard;
+     if(lastBoard!==boardKey){
+       notice='';
+       const entries=prev.slice(1).filter(Boolean);
+       chosen=[prev[0],'','','','',''];
+       slots.slice(1).forEach((n,i)=>chosen[n-1]=entries[i]||'');
+       if(entries.length>=slots.length)notice='Removed from this plan: '+entries.slice(slots.length-1).map(id=>disk(id).label).join(', ')+'. Review your revised storage.';
+       else if(lastBoard && prev.join()!==chosen.join())notice='Your additional drives moved to the first compatible slots.';
+       lastBoard=boardKey;
+     }
+     const count={};
+     chosen.forEach((id,i)=>{
+       if(!id)return;
+       count[id]=(count[id]||0)+1;
+       const n=retail.stock==null?6:retail.stock[id];
+       if(!Number.isInteger(n)||count[id]>n){chosen[i]='';notice='Availability changed. Check the remaining drives and choose any replacements.'}
+     });
+     const capacity=chosen.reduce((a,k)=>a+(disk(k)?.tb||0),0);
+     $('#usage').textContent=chosen.filter(Boolean).length+' / '+slots.length+' drives · '+capacity+' TB';
+     $('.guard').hidden=s.board!==0;
+     $('#reserve').checked=keepCard;
+     const msg=s.board===2?'M.2_3 and M.2_4 are reserved to keep the graphics slot at x16.':s.board===0?(keepCard?'M.2_4 is reserved for the secondary PCIe slot.':'Using M.2_4 disables the secondary PCIe Gen 4 expansion slot.'):'All five M.2 sockets can accept these drives.';
+     $('#drives .note').textContent=msg+(retail.stock==null?' Demo availability only.':' Availability follows the owner’s manual limits.');
+     const boardTip=$('#board .note');
+     boardTip.hidden=false;
+     boardTip.textContent=slots.length+' usable NVMe slots including the Windows drive. '+notice;
+     boardTip.setAttribute('role','status');
+     $('.notice').textContent=notice+(!chosen[0]?' Select an available Windows drive to complete the plan.':'');
+     $('.bays').innerHTML=chosen.map((id,i)=>{
+       const n=i+1,lock=!slots.includes(n),d=disk(id),opts=pickable(i);
+       const reason=s.board===2?'Reserved for GPU lanes':s.board===0&&keepCard&&n===4?'Expansion card reserved':'No socket on this board';
+       const head='<b>M.2_'+n+(i===0?' · Windows (C:)':'')+'</b>';
+       const action=(kind,txt,disabled=false)=>'<button type="button" data-control="'+kind+i+'" class="'+kind+'" data-bay="'+i+'" '+(disabled?'disabled':'')+'>'+txt+'</button>';
+       if(lock||(!id&&i))return '<div class="bay '+(lock?'locked':'')+'"><div class="row">'+head+(lock?'<small>'+reason+'</small>':'')+action('add',lock?'Unavailable':opts.length?'+ Add drive':'Out of stock',lock||!opts.length)+'</div></div>';
+       const select=(kind,name,items)=>'<label>'+name+'<select data-control="'+kind+i+'" class="'+kind+'" data-bay="'+i+'" '+(!items.length?'disabled':'')+'>'+items.join('')+'</select></label>';
+       const option=(v,t,selected,disabled)=>'<option value="'+v+'" '+(selected?'selected ':'')+(disabled?'disabled':'')+'>'+t+(disabled&&v!==''?' · unavailable':'')+'</option>';
+       const m=models.map((model,j)=>option(j,model,d?.model===model,!opts.some(x=>x.model===model)));
+       if(!d)m.unshift(option('','Select a drive',true,true));
+       const sizes=catalog.filter(x=>x.model===d?.model).map(x=>option(x.id,x.tb+' TB',x.id===id,!available(x,i)));
+       return '<div class="bay '+(i?'':'boot')+'"><div class="row">'+head+'<span class="ret">'+(id?retailText(id):'Required')+'</span>'+(i?action('remove','Remove'):'')+'</div><div class="pick">'+select('model','Drive model',m)+select('capacity','Capacity',sizes)+'</div></div>';
+     }).join('');
+     if(focusKey)root.querySelector('[data-control="'+focusKey+'"]')?.focus({preventScroll:true});
+     return capacity;
+   }
+   area.addEventListener('click',e=>{
+     const b=e.target.closest('button[data-bay]');if(!b)return;e.stopPropagation();
+     const i=+b.dataset.bay;
+     chosen[i]=b.classList.contains('remove')?'':pickable(i)[0]?.id||'';
+     notice='';update();
+     root.querySelector('[data-control="'+(chosen[i]?'model':'add')+i+'"]')?.focus({preventScroll:true});
+   });
+   area.addEventListener('change',e=>{
+     const el=e.target,i=Number(el.dataset.bay);
+     notice='';
+     if(el.id==='reserve')keepCard=el.checked;
+     else if(el.classList.contains('model')){
+       const list=pickable(i).filter(d=>d.model===models[+el.value]);
+       chosen[i]=(list.find(d=>d.tb===disk(chosen[i])?.tb)||list[0])?.id||'';
+     }else if(el.classList.contains('capacity'))chosen[i]=el.value;
+     update();
+   });
+
+   const ids=()=>['base',...['gpu','board','cpu','memory','supply'].map(k=>k+s[k]),'os'+s.os,...chosen.filter(Boolean)];
+   const price=()=>{if(!chosen[0])return null;const values=ids().map(key=>retail[key]);return values.every(v=>Number.isFinite(v)&&v>0&&v<10000000)?values.reduce((acc,v)=>acc+Math.round(v*100),0)/100:null};
    let report='';
    // PRIVATE_UI
    function update(){
@@ -96,30 +196,34 @@
        s.supply=groups.supply[1].findIndex(row=>row[2]>=floor);
        changed.push('Power supply raised to '+groups.supply[1][s.supply][0]+'.');
      }
-     if(!allowed('drives',s.drives)){
-       s.drives=slots.length-1;
-       changed.push('Drive count reduced to '+slots.length+'.');
-     }
+     const capacity=renderStorage();
+     root.querySelectorAll('#os button').forEach((b,i)=>{
+       let txt=b.querySelector('span');if(!txt){txt=document.createElement('span');b.append(txt)}
+       txt.textContent=retailText('os'+i);
+     });
+     $('.save').disabled=!chosen[0];
+     $('.save').style.opacity=chosen[0]?'1':'.45';
      root.querySelectorAll('[data-key]').forEach(btn=>{
        const k=btn.dataset.key,i=Number(btn.dataset.index);
        btn.disabled=!allowed(k,i);
        btn.setAttribute('aria-pressed',s[k]===i?'true':'false');
      });
      const get=k=>groups[k][1][s[k]];
-     const slotText=slots.slice(0,s.drives+1).map(n=>'M.2_'+n).join(', ');
+     
      function note(k,text){const p=$('#'+k+' .note');p.hidden=false;p.textContent=text;}
      note('supply','NVIDIA reference minimum for the '+get('gpu')[0]+': '+floor+' W. Lower options are unavailable.');
-     note('drives','Use '+slotText+'. '+(s.board===2?'Slots 3 and 4 reduce the primary GPU slot to x8, so this plan reserves them.':s.board===0?(s.drives===3?'Slot 4 disables the secondary PCIe Gen 4 x16 slot.':'This board has four M.2 slots.'):'This board has five M.2 slots.'));
      $('.scene img').src=images[s.edition];
      $('.scene').style.setProperty('--image','url("'+images[s.edition]+'")');
      $('h4').textContent=get('edition')[0];
-     const rows=Object.keys(groups).slice(1).map(k=>[groups[k][0],get(k)[0]+(k==='gpu'?' · '+get(k)[1].split(' ').slice(0,2).join(' '):'')]);
+     const rows=Object.keys(groups).slice(1,-1).map(k=>[groups[k][0],get(k)[0]+(k==='gpu'?' · '+get(k)[1].split(' ').slice(0,2).join(' '):'')]);
+     chosen.forEach((id,i)=>{if(id)rows.push(['M.2_'+(i+1)+(i?'':' (C:)'),disk(id).label])});
+     rows.push(['Storage',capacity+' TB total']);
      $('dl').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
      const amount=price();
-     const label=amount===null?'Awaiting prices':usd(amount);
+     const label=!chosen[0]?'Select a C: drive':amount===null?'Awaiting prices':usd(amount);
      $('.total').innerHTML='<span>Estimated build total · USD</span>'+label;
      // PRIVATE_TOTAL
-     const status='Pending hardware approval';
+     const status=chosen[0]?'Pending hardware approval':'Windows drive required';
      $('.info').textContent=changed.concat(status).join(' ');
      report=['BATTLEWARE / '+get('edition')[0]+' / Design concept',status,'Estimated build total (USD): '+label,'',...rows.map(a=>a.join(': ')),'','Platform: Intel Core Ultra / ASUS ROG ATX / '+get('memory')[1]+' DDR5','NVIDIA reference system power: '+floor+' W',$('#drives .note').textContent,'','Review exact GPU, PSU, cabling, memory kit, cooler, BIOS, storage and case before quoting. Estimate only, excluding tax and customer shipping. No order placed.'].join('\n');
    }
@@ -132,7 +236,7 @@
        a.download='Battleware-Build.txt';root.append(a);a.click();a.remove();
        setTimeout(()=>URL.revokeObjectURL(a.href),5000);return;
      }
-     if(b.classList.contains('reset')) Object.assign(s,defaults);
+     if(b.classList.contains('reset')) {Object.assign(s,defaults);chosen=['','','','','',''];chosen[0]=pickable(0)[0]?.id||'';notice='';lastBoard='';keepCard=false;}
      else s[b.dataset.key]=Number(b.dataset.index);
      update();
    });
