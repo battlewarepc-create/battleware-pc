@@ -1,0 +1,996 @@
+{% doc %}
+  @prompt
+    Create a PC build configurator section with 6 dropdown menus for component selection. Each dropdown should have a label and a list of component choices. When a customer selects components, the total price should update dynamically before checkout. The dropdowns should cover: CPU, GPU, RAM, Storage, Power Supply, and Case. Each option in the dropdowns should have a name and a price add-on value that updates a running total displayed on the page. The section should fit cleanly into the product page template and match the store's existing theme styling.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-pc-configurator-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: {{ block.settings.padding }}px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-pc-configurator__header-{{ ai_gen_id }} {
+    margin-bottom: 24px;
+  }
+
+  .ai-pc-configurator__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 8px 0;
+  }
+
+  .ai-pc-configurator__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .ai-pc-configurator__form-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ai-pc-configurator__field-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-pc-configurator__label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.label_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-pc-configurator__select-{{ ai_gen_id }} {
+    padding: 12px 16px;
+    font-size: 16px;
+    color: {{ block.settings.text_color }};
+    background-color: {{ block.settings.input_background_color }};
+    border: {{ block.settings.input_border_width }}px solid {{ block.settings.input_border_color }};
+    border-radius: {{ block.settings.input_border_radius }}px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2323263A' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+
+  .ai-pc-configurator__select-{{ ai_gen_id }}:focus {
+    outline: 2px solid {{ block.settings.text_color }};
+    outline-offset: 2px;
+  }
+
+  .ai-pc-configurator__total-{{ ai_gen_id }} {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: {{ block.settings.total_background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ai-pc-configurator__total-label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.total_label_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-pc-configurator__total-price-{{ ai_gen_id }} {
+    font-size: {{ block.settings.total_price_size }}px;
+    font-weight: 700;
+    color: {{ block.settings.total_price_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-pc-configurator-{{ ai_gen_id }} {
+      width: 100%;
+    }
+
+    .ai-pc-configurator__title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.title_size }}px * 0.85);
+    }
+
+    .ai-pc-configurator__total-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+  }
+{% endstyle %}
+
+<pc-configurator-{{ ai_gen_id }} class="ai-pc-configurator-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-pc-configurator__header-{{ ai_gen_id }}">
+    {% if block.settings.title != blank %}
+      <h2 class="ai-pc-configurator__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+    {% endif %}
+    {% if block.settings.description != blank %}
+      <p class="ai-pc-configurator__description-{{ ai_gen_id }}">{{ block.settings.description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="ai-pc-configurator__form-{{ ai_gen_id }}">
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="cpu-{{ ai_gen_id }}">
+        {{ block.settings.cpu_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="cpu-{{ ai_gen_id }}" 
+        data-component="cpu"
+      >
+        <option value="0">Select CPU</option>
+        {% if block.settings.cpu_option_1_name != blank %}
+          <option value="{{ block.settings.cpu_option_1_price | times: 100 }}">
+            {{ block.settings.cpu_option_1_name }} - {{ block.settings.cpu_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.cpu_option_2_name != blank %}
+          <option value="{{ block.settings.cpu_option_2_price | times: 100 }}">
+            {{ block.settings.cpu_option_2_name }} - {{ block.settings.cpu_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.cpu_option_3_name != blank %}
+          <option value="{{ block.settings.cpu_option_3_price | times: 100 }}">
+            {{ block.settings.cpu_option_3_name }} - {{ block.settings.cpu_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.cpu_option_4_name != blank %}
+          <option value="{{ block.settings.cpu_option_4_price | times: 100 }}">
+            {{ block.settings.cpu_option_4_name }} - {{ block.settings.cpu_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="gpu-{{ ai_gen_id }}">
+        {{ block.settings.gpu_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="gpu-{{ ai_gen_id }}" 
+        data-component="gpu"
+      >
+        <option value="0">Select GPU</option>
+        {% if block.settings.gpu_option_1_name != blank %}
+          <option value="{{ block.settings.gpu_option_1_price | times: 100 }}">
+            {{ block.settings.gpu_option_1_name }} - {{ block.settings.gpu_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.gpu_option_2_name != blank %}
+          <option value="{{ block.settings.gpu_option_2_price | times: 100 }}">
+            {{ block.settings.gpu_option_2_name }} - {{ block.settings.gpu_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.gpu_option_3_name != blank %}
+          <option value="{{ block.settings.gpu_option_3_price | times: 100 }}">
+            {{ block.settings.gpu_option_3_name }} - {{ block.settings.gpu_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.gpu_option_4_name != blank %}
+          <option value="{{ block.settings.gpu_option_4_price | times: 100 }}">
+            {{ block.settings.gpu_option_4_name }} - {{ block.settings.gpu_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="ram-{{ ai_gen_id }}">
+        {{ block.settings.ram_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="ram-{{ ai_gen_id }}" 
+        data-component="ram"
+      >
+        <option value="0">Select RAM</option>
+        {% if block.settings.ram_option_1_name != blank %}
+          <option value="{{ block.settings.ram_option_1_price | times: 100 }}">
+            {{ block.settings.ram_option_1_name }} - {{ block.settings.ram_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.ram_option_2_name != blank %}
+          <option value="{{ block.settings.ram_option_2_price | times: 100 }}">
+            {{ block.settings.ram_option_2_name }} - {{ block.settings.ram_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.ram_option_3_name != blank %}
+          <option value="{{ block.settings.ram_option_3_price | times: 100 }}">
+            {{ block.settings.ram_option_3_name }} - {{ block.settings.ram_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.ram_option_4_name != blank %}
+          <option value="{{ block.settings.ram_option_4_price | times: 100 }}">
+            {{ block.settings.ram_option_4_name }} - {{ block.settings.ram_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="storage-{{ ai_gen_id }}">
+        {{ block.settings.storage_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="storage-{{ ai_gen_id }}" 
+        data-component="storage"
+      >
+        <option value="0">Select Storage</option>
+        {% if block.settings.storage_option_1_name != blank %}
+          <option value="{{ block.settings.storage_option_1_price | times: 100 }}">
+            {{ block.settings.storage_option_1_name }} - {{ block.settings.storage_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.storage_option_2_name != blank %}
+          <option value="{{ block.settings.storage_option_2_price | times: 100 }}">
+            {{ block.settings.storage_option_2_name }} - {{ block.settings.storage_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.storage_option_3_name != blank %}
+          <option value="{{ block.settings.storage_option_3_price | times: 100 }}">
+            {{ block.settings.storage_option_3_name }} - {{ block.settings.storage_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.storage_option_4_name != blank %}
+          <option value="{{ block.settings.storage_option_4_price | times: 100 }}">
+            {{ block.settings.storage_option_4_name }} - {{ block.settings.storage_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="psu-{{ ai_gen_id }}">
+        {{ block.settings.psu_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="psu-{{ ai_gen_id }}" 
+        data-component="psu"
+      >
+        <option value="0">Select Power Supply</option>
+        {% if block.settings.psu_option_1_name != blank %}
+          <option value="{{ block.settings.psu_option_1_price | times: 100 }}">
+            {{ block.settings.psu_option_1_name }} - {{ block.settings.psu_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.psu_option_2_name != blank %}
+          <option value="{{ block.settings.psu_option_2_price | times: 100 }}">
+            {{ block.settings.psu_option_2_name }} - {{ block.settings.psu_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.psu_option_3_name != blank %}
+          <option value="{{ block.settings.psu_option_3_price | times: 100 }}">
+            {{ block.settings.psu_option_3_name }} - {{ block.settings.psu_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.psu_option_4_name != blank %}
+          <option value="{{ block.settings.psu_option_4_price | times: 100 }}">
+            {{ block.settings.psu_option_4_name }} - {{ block.settings.psu_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="ai-pc-configurator__field-{{ ai_gen_id }}">
+      <label class="ai-pc-configurator__label-{{ ai_gen_id }}" for="case-{{ ai_gen_id }}">
+        {{ block.settings.case_label }}
+      </label>
+      <select 
+        class="ai-pc-configurator__select-{{ ai_gen_id }}" 
+        id="case-{{ ai_gen_id }}" 
+        data-component="case"
+      >
+        <option value="0">Select Case</option>
+        {% if block.settings.case_option_1_name != blank %}
+          <option value="{{ block.settings.case_option_1_price | times: 100 }}">
+            {{ block.settings.case_option_1_name }} - {{ block.settings.case_option_1_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.case_option_2_name != blank %}
+          <option value="{{ block.settings.case_option_2_price | times: 100 }}">
+            {{ block.settings.case_option_2_name }} - {{ block.settings.case_option_2_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.case_option_3_name != blank %}
+          <option value="{{ block.settings.case_option_3_price | times: 100 }}">
+            {{ block.settings.case_option_3_name }} - {{ block.settings.case_option_3_price | times: 100 | money }}
+          </option>
+        {% endif %}
+        {% if block.settings.case_option_4_name != blank %}
+          <option value="{{ block.settings.case_option_4_price | times: 100 }}">
+            {{ block.settings.case_option_4_name }} - {{ block.settings.case_option_4_price | times: 100 | money }}
+          </option>
+        {% endif %}
+      </select>
+    </div>
+  </div>
+
+  <div class="ai-pc-configurator__total-{{ ai_gen_id }}">
+    <span class="ai-pc-configurator__total-label-{{ ai_gen_id }}">{{ block.settings.total_label }}</span>
+    <span class="ai-pc-configurator__total-price-{{ ai_gen_id }}" data-total-price>$0.00</span>
+  </div>
+</pc-configurator-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class PcConfigurator{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.selects = [];
+        this.totalElement = null;
+      }
+
+      connectedCallback() {
+        this.selects = this.querySelectorAll('.ai-pc-configurator__select-{{ ai_gen_id }}');
+        this.totalElement = this.querySelector('[data-total-price]');
+        this.setupEventListeners();
+      }
+
+      setupEventListeners() {
+        this.selects.forEach((select) => {
+          select.addEventListener('change', () => {
+            this.updateTotal();
+          });
+        });
+      }
+
+      updateTotal() {
+        let total = 0;
+        
+        this.selects.forEach((select) => {
+          const value = parseFloat(select.value) || 0;
+          total += value;
+        });
+
+        this.totalElement.textContent = this.formatMoney(total);
+      }
+
+      formatMoney(cents) {
+        const dollars = cents / 100;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD'
+        }).format(dollars);
+      }
+    }
+
+    customElements.define('pc-configurator-{{ ai_gen_id }}', PcConfigurator{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PC build configurator",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Build Your Custom PC"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Select components to see your total price"
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Total Configuration Price"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "CPU options"
+    },
+    {
+      "type": "text",
+      "id": "cpu_label",
+      "label": "Label",
+      "default": "Processor (CPU)"
+    },
+    {
+      "type": "text",
+      "id": "cpu_option_1_name",
+      "label": "Option 1 name",
+      "default": "Intel Core i5-13400F"
+    },
+    {
+      "type": "range",
+      "id": "cpu_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 200,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "cpu_option_2_name",
+      "label": "Option 2 name",
+      "default": "Intel Core i7-13700K"
+    },
+    {
+      "type": "range",
+      "id": "cpu_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 350,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "cpu_option_3_name",
+      "label": "Option 3 name",
+      "default": "AMD Ryzen 7 7800X3D"
+    },
+    {
+      "type": "range",
+      "id": "cpu_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 450,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "cpu_option_4_name",
+      "label": "Option 4 name",
+      "default": "Intel Core i9-13900K"
+    },
+    {
+      "type": "range",
+      "id": "cpu_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 600,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "GPU options"
+    },
+    {
+      "type": "text",
+      "id": "gpu_label",
+      "label": "Label",
+      "default": "Graphics Card (GPU)"
+    },
+    {
+      "type": "text",
+      "id": "gpu_option_1_name",
+      "label": "Option 1 name",
+      "default": "NVIDIA RTX 4060"
+    },
+    {
+      "type": "range",
+      "id": "gpu_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 2000,
+      "step": 20,
+      "default": 300,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "gpu_option_2_name",
+      "label": "Option 2 name",
+      "default": "NVIDIA RTX 4070"
+    },
+    {
+      "type": "range",
+      "id": "gpu_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 2000,
+      "step": 20,
+      "default": 600,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "gpu_option_3_name",
+      "label": "Option 3 name",
+      "default": "NVIDIA RTX 4080"
+    },
+    {
+      "type": "range",
+      "id": "gpu_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 2000,
+      "step": 20,
+      "default": 1200,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "gpu_option_4_name",
+      "label": "Option 4 name",
+      "default": "NVIDIA RTX 4090"
+    },
+    {
+      "type": "range",
+      "id": "gpu_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 2000,
+      "step": 20,
+      "default": 1600,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "RAM options"
+    },
+    {
+      "type": "text",
+      "id": "ram_label",
+      "label": "Label",
+      "default": "Memory (RAM)"
+    },
+    {
+      "type": "text",
+      "id": "ram_option_1_name",
+      "label": "Option 1 name",
+      "default": "16GB DDR4 3200MHz"
+    },
+    {
+      "type": "range",
+      "id": "ram_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 60,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "ram_option_2_name",
+      "label": "Option 2 name",
+      "default": "32GB DDR4 3600MHz"
+    },
+    {
+      "type": "range",
+      "id": "ram_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 120,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "ram_option_3_name",
+      "label": "Option 3 name",
+      "default": "32GB DDR5 5600MHz"
+    },
+    {
+      "type": "range",
+      "id": "ram_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 180,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "ram_option_4_name",
+      "label": "Option 4 name",
+      "default": "64GB DDR5 6000MHz"
+    },
+    {
+      "type": "range",
+      "id": "ram_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 300,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "Storage options"
+    },
+    {
+      "type": "text",
+      "id": "storage_label",
+      "label": "Label",
+      "default": "Storage"
+    },
+    {
+      "type": "text",
+      "id": "storage_option_1_name",
+      "label": "Option 1 name",
+      "default": "500GB NVMe SSD"
+    },
+    {
+      "type": "range",
+      "id": "storage_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 50,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "storage_option_2_name",
+      "label": "Option 2 name",
+      "default": "1TB NVMe SSD"
+    },
+    {
+      "type": "range",
+      "id": "storage_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 90,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "storage_option_3_name",
+      "label": "Option 3 name",
+      "default": "2TB NVMe SSD"
+    },
+    {
+      "type": "range",
+      "id": "storage_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 160,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "storage_option_4_name",
+      "label": "Option 4 name",
+      "default": "4TB NVMe SSD"
+    },
+    {
+      "type": "range",
+      "id": "storage_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 300,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "Power supply options"
+    },
+    {
+      "type": "text",
+      "id": "psu_label",
+      "label": "Label",
+      "default": "Power Supply"
+    },
+    {
+      "type": "text",
+      "id": "psu_option_1_name",
+      "label": "Option 1 name",
+      "default": "650W 80+ Bronze"
+    },
+    {
+      "type": "range",
+      "id": "psu_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 70,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "psu_option_2_name",
+      "label": "Option 2 name",
+      "default": "750W 80+ Gold"
+    },
+    {
+      "type": "range",
+      "id": "psu_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 110,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "psu_option_3_name",
+      "label": "Option 3 name",
+      "default": "850W 80+ Platinum"
+    },
+    {
+      "type": "range",
+      "id": "psu_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 150,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "psu_option_4_name",
+      "label": "Option 4 name",
+      "default": "1000W 80+ Titanium"
+    },
+    {
+      "type": "range",
+      "id": "psu_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 220,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "Case options"
+    },
+    {
+      "type": "text",
+      "id": "case_label",
+      "label": "Label",
+      "default": "Case"
+    },
+    {
+      "type": "text",
+      "id": "case_option_1_name",
+      "label": "Option 1 name",
+      "default": "Mid Tower ATX"
+    },
+    {
+      "type": "range",
+      "id": "case_option_1_price",
+      "label": "Option 1 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 80,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "case_option_2_name",
+      "label": "Option 2 name",
+      "default": "Mid Tower RGB"
+    },
+    {
+      "type": "range",
+      "id": "case_option_2_price",
+      "label": "Option 2 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 120,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "case_option_3_name",
+      "label": "Option 3 name",
+      "default": "Full Tower Tempered Glass"
+    },
+    {
+      "type": "range",
+      "id": "case_option_3_price",
+      "label": "Option 3 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 180,
+      "unit": "$"
+    },
+    {
+      "type": "text",
+      "id": "case_option_4_name",
+      "label": "Option 4 name",
+      "default": "Premium Full Tower RGB"
+    },
+    {
+      "type": "range",
+      "id": "case_option_4_price",
+      "label": "Option 4 price",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 250,
+      "unit": "$"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#23263A"
+    },
+    {
+      "type": "color",
+      "id": "input_background_color",
+      "label": "Input background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border",
+      "default": "#E0D7C3"
+    },
+    {
+      "type": "range",
+      "id": "input_border_width",
+      "label": "Input border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "label": "Input border radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "total_background_color",
+      "label": "Total background",
+      "default": "#23263A"
+    },
+    {
+      "type": "color",
+      "id": "total_price_color",
+      "label": "Total price color",
+      "default": "#A5977C"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Label size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "total_label_size",
+      "label": "Total label size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "total_price_size",
+      "label": "Total price size",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "PC build configurator"
+    }
+  ]
+}
+{% endschema %}
