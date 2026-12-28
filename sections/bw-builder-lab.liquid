@@ -1,5 +1,5 @@
 {% if request.design_mode %}
-  <bw-builder-lab data-prices="{{ section.settings.retail | escape }}">
+  <bw-builder-lab data-advisor="{{ section.settings.advisor | escape }}" data-prices="{{ section.settings.retail | escape }}">
     {% for n in (0..5) %}
       {% assign concept = 'bw-edition-' | append: n | append: '.webp' %}
       <img hidden alt="" width="508" height="508" src="{{ concept | asset_url }}">
@@ -21,7 +21,13 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Editor only. Paste v2.5 retail JSON for Corsair approvals and SSD limits. Older data shows demo RAM only. Never put costs here. No checkout."
+      "content": "Editor only. Paste v2.6 retail JSON for GPU stock, RAM and drives. Earlier versions show demo GPU options. Never put costs here. No checkout."
+    },
+    {
+      "type": "text",
+      "id": "advisor",
+      "label": "Live advisor URL (optional)",
+      "info": "HTTPS address ending in /ask. Leave blank for local guidance. Never paste a key or access code here."
     },
     {
       "type": "textarea",

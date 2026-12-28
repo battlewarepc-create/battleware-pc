@@ -66,22 +66,22 @@
     "url": "https://www.corsair.com/us/en/p/memory/cmp96gx5m2b6600c32/dominator-titanium-rgb-2x48gb-ddr5-dram-6600mt-s-cl32-intel-xmp-memory-kit-cmp96gx5m2b6600c32"
   }
 ];
+ const gpus=[{"sku": "DUAL-RTX5050-O8G", "name": "RTX 5050", "family": "NVIDIA", "series": "Dual OC", "mem": "8 GB GDDR6", "psu": 550, "power": "1 x 8-pin", "dims": [203, 120.2, 40], "slots": 2, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5050-o8g/techspec/"}, {"sku": "DUAL-RTX5060-O8G", "name": "RTX 5060", "family": "NVIDIA", "series": "Dual OC", "mem": "8 GB GDDR7", "psu": 550, "power": "1 x 8-pin", "dims": [228, 123, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/"}, {"sku": "DUAL-RTX5060TI-O8G", "name": "RTX 5060 Ti", "family": "NVIDIA", "series": "Dual OC", "mem": "8 GB GDDR7", "psu": 550, "power": "1 x 8-pin", "dims": [229, 120, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o8g/techspec/"}, {"sku": "DUAL-RTX5060TI-O16G", "name": "RTX 5060 Ti", "family": "NVIDIA", "series": "Dual OC", "mem": "16 GB GDDR7", "psu": 550, "power": "1 x 8-pin", "dims": [229, 120, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o16g/techspec/"}, {"sku": "PRIME-RTX5070-O12G", "name": "RTX 5070", "family": "NVIDIA", "series": "Prime OC", "mem": "12 GB GDDR7", "psu": 750, "power": "1 x 16-pin", "dims": [304, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/"}, {"sku": "PRIME-RTX5070TI-O16G", "name": "RTX 5070 Ti", "family": "NVIDIA", "series": "Prime OC", "mem": "16 GB GDDR7", "psu": 750, "power": "1 x 16-pin", "dims": [304, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070ti-o16g/techspec/"}, {"sku": "PRIME-RTX5080-O16G", "name": "RTX 5080", "family": "NVIDIA", "series": "Prime OC", "mem": "16 GB GDDR7", "psu": 850, "power": "1 x 16-pin", "dims": [304, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5080-o16g/techspec/"}, {"sku": "TUF-RTX5090-O32G-GAMING", "name": "RTX 5090", "family": "NVIDIA", "series": "TUF Gaming OC", "mem": "32 GB GDDR7", "psu": 1000, "power": "1 x 16-pin", "dims": [348, 146, 72], "slots": 3.6, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/techspec/"}, {"sku": "DUAL-RX9050-O8G", "name": "RX 9050", "family": "AMD", "series": "Dual OC", "mem": "8 GB GDDR6", "psu": 550, "power": "1 x 8-pin", "dims": [203, 120.2, 40], "slots": 2, "url": "https://www.asus.com/in/motherboards-components/graphics-cards/dual/dual-rx9050-o8g/techspec/"}, {"sku": "DUAL-RX9060-8G", "name": "RX 9060", "family": "AMD", "series": "Dual", "mem": "8 GB GDDR6", "psu": 550, "power": "1 x 8-pin", "dims": [202, 120, 49], "slots": 2.5, "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060-8g/techspec/"}, {"sku": "PRIME-RX9060XT-O8G", "name": "RX 9060 XT", "family": "AMD", "series": "Prime OC", "mem": "8 GB GDDR6", "psu": 550, "power": "1 x 8-pin", "dims": [304, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9060xt-o8g/techspec/"}, {"sku": "PRIME-RX9060XT-O16G", "name": "RX 9060 XT", "family": "AMD", "series": "Prime OC", "mem": "16 GB GDDR6", "psu": 550, "power": "1 x 8-pin", "dims": [304, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9060xt-o16g/techspec/"}, {"sku": "ATS-RX9070GRE-O12G", "name": "RX 9070 GRE", "family": "AMD", "series": "ATS OC", "mem": "12 GB GDDR6", "psu": 650, "power": "2 x 8-pin", "dims": [305, 126, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/asus/ats-rx9070gre-o12g/techspec/"}, {"sku": "PRIME-RX9070-O16G", "name": "RX 9070", "family": "AMD", "series": "Prime OC", "mem": "16 GB GDDR6", "psu": 650, "power": "2 x 8-pin", "dims": [312, 130, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/"}, {"sku": "PRIME-RX9070XT-O16G", "name": "RX 9070 XT", "family": "AMD", "series": "Prime OC", "mem": "16 GB GDDR6", "psu": 750, "power": "3 x 8-pin", "dims": [312, 130, 50], "slots": 2.5, "url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g/techspec/"}];
+ const regional=["DUAL-RX9050-O8G", "DUAL-RX9060-8G"];
  const groups = {
   edition:['Edition', ['Founder’s','Valhalla','Void','Templar','Vanguard','Mythic'].map(name=>[name,''])],
-  gpu:['Graphics', [
-   ['RTX 5050','8 GB GDDR6',550],['RTX 5060','8 GB GDDR7',550],['RTX 5060 Ti','8 GB GDDR7',600],['RTX 5060 Ti','16 GB GDDR7',600],
-   ['RTX 5070','12 GB GDDR7',650],['RTX 5070 Ti','16 GB GDDR7',750],['RTX 5080','16 GB GDDR7',850],['RTX 5090','32 GB GDDR7',1000]]],
+  gpu:['Graphics',gpus.map(g=>[g.name,g.mem,g.psu])],
   cpu:['Processor', [['Ultra 5 250K Plus','18 cores'],['Ultra 7 270K Plus','24 cores'],['Ultra 9 285K','24 cores']]],
   board:['Motherboard', [['Strix B860-F','Gaming WiFi · ATX',[1,2,3,4]],['Strix Z890-F','Gaming WiFi · ATX',[1,2,3,4,5]],['Maximus Z890 Hero','ATX',[1,2,5,6]]]],
   memory:['Memory', []],
   supply:['Power supply', [650,750,850,1000,1200,1600].map(n=>[n+' W','',n])],
   os:['Windows', [['Windows 11 Home',''],['Windows 11 Pro','']]], drives:['NVMe storage',[]]
  };
- const headings={edition:'Choose your edition',gpu:'NVIDIA GeForce',cpu:'Intel Core',board:'ASUS ROG',memory:'DDR5 memory',supply:'Power supply',os:'Operating system',drives:'NVMe storage'};
- const desc={edition:'Concept finishes',gpu:'RTX 50 Series',cpu:'LGA1851',board:'ATX only',memory:'Two-module kits',supply:'Reference filter',os:'Installed on C:',drives:''};
+ const headings={edition:'Choose your edition',gpu:'ASUS graphics',cpu:'Intel Core',board:'ASUS ROG',memory:'DDR5 memory',supply:'Power supply',os:'Operating system',drives:'NVMe storage'};
+ const desc={edition:'Concept finishes',gpu:'Choose one card',cpu:'LGA1851',board:'ATX only',memory:'Two-module kits',supply:'ASUS guidance',os:'Installed on C:',drives:''};
  const defaults={edition:0,gpu:5,cpu:1,board:1,memory:2,supply:2,os:0};
  function evaluate(s) {
-   const floor=groups.gpu[1][s.gpu][2];
+   const floor=gpus[s.gpu]?.psu||0;
    const slots=groups.board[1][s.board][2];
    return {floor,slots,allowed:(k,i)=> k==='edition'?i===0:k==='supply'?groups.supply[1][i][2]>=floor:k==='drives'?i<slots.length:true};
  }
@@ -141,9 +141,9 @@
    <h2>Configure your <em>PC.</em></h2>
    <div class="grid"><div>${groupsHTML}
    <details><summary>How the compatibility checks work</summary>
-   <p>The power filter uses NVIDIA’s reference system wattage for each GPU. Specific graphics cards, power cables, processors and cooling systems can change the requirement. These reference values alone cannot approve a build.</p>
+   <p>The power filter uses ASUS’s recommended system wattage for each GPU. Specific graphics cards, power cables, processors and cooling systems can change the requirement. These reference values alone cannot approve a build.</p>
    <p>The slot plan assumes M.2 2280 NVMe drives and reserves the full primary graphics slot. Most secondary slots run at Gen 4. Check additional PCIe cards separately.</p>
-   <p>Sources · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener">NVIDIA</a> · <a href="https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-f-gaming-wifi/spec/" target="_blank" rel="noopener">B860-F</a> · <a href="https://rog.asus.com/us/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/" target="_blank" rel="noopener">Z890-F</a> · <a href="https://rog.asus.com/us/motherboards/rog-maximus/rog-maximus-z890-hero/spec/" target="_blank" rel="noopener">Hero</a></p></details></div>
+   <p>See the selected card for its ASUS spec sheet · Board specs · <a href="https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-f-gaming-wifi/spec/" target="_blank" rel="noopener">B860-F</a> · <a href="https://rog.asus.com/us/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/" target="_blank" rel="noopener">Z890-F</a> · <a href="https://rog.asus.com/us/motherboards/rog-maximus/rog-maximus-z890-hero/spec/" target="_blank" rel="noopener">Hero</a></p></details></div>
    <aside><div class="scene"><img alt="Edition concept render"></div><div class="inner"><div class="row"><h4></h4><button type="button" class="reset">Reset</button></div>
    <div class="total" aria-live="polite"></div><dl></dl><div class="info" role="status"></div>
    <button type="button" class="save">Save build summary ↓</button>
@@ -381,11 +381,159 @@
     if(kits[i]&&!lockReason(kits[i])){s.memory=i;browse=kits[i].gb;update();memory.querySelector('[data-kit="'+i+'"]').focus({preventScroll:true})}
    });
 
-   const ids=()=>['base',...['gpu','board','cpu','supply'].map(k=>k+s[k]),kits[s.memory]?.sku,'os'+s.os,...chosen.filter(Boolean)];
-   const price=()=>{if(!chosen[0]||!kits[s.memory]||lockReason(kits[s.memory]))return null;const values=ids().map(key=>retail[key]);return values.every(v=>Number.isFinite(v)&&v>0&&v<10000000)?values.reduce((acc,v)=>acc+Math.round(v*100),0)/100:null};
+   let family='NVIDIA';
+   const gpuDemo=()=>!Object.hasOwn(retail,'gpuStock')||retail.gpuDemo===true;
+   const enabled=g=>!!g&&(Object.hasOwn(retail,'gpuStock')?retail.gpuStock?.[g.sku]===true:!regional.includes(g.sku));
+   const gpu=$('#gpu');
+   gpu.querySelector('.options').remove();
+   gpu.insertAdjacentHTML('beforeend',`<style>
+   #gpu .brands{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+   #gpu .brands button{padding:12px;border:1px solid #3f424c;background:#17181d;border-radius:4px;font-weight:bold;text-align:left;line-height:1.3}
+   .brands button:before{content:"";display:inline-block;width:9px;height:9px;background:var(--vendor);margin-right:9px;transform:skew(-12deg)}
+   #gpu .brands [aria-pressed=true]{border-color:var(--vendor);box-shadow:inset 0 -2px var(--vendor)}
+   #gpu .brands button span{font-weight:400}
+   #gpu .options.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+   #gpu .cards button{padding:13px;text-decoration:none}
+   #gpu .cards button b{font-size:16px;letter-spacing:-.3px}
+   #gpu .cards button strong{font-size:13px;color:#ffcc8c;margin-top:8px;display:block}
+   #gpu .cards button:disabled strong{color:#aaa}
+   #gpu .cards button:disabled{opacity:.67}
+   .gpuDetails{border-left:3px solid #f12936;background:#1a1b21;padding:13px 15px;margin-top:12px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+   .gpuDetails a{font-size:12px;text-underline-offset:3px}.gpuDetails small{display:block;text-align:left}
+   @media(max-width:540px){#gpu .cards button{padding:10px}#gpu .cards button b{font-size:14px}#gpu .cards button span{font-size:11px}#gpu .brands button{font-size:13px;padding:10px}}
+   @media(max-width:350px){#gpu .options.cards{grid-template-columns:1fr}}
+   </style>
+   <div class="brands"><button type="button" data-brand="NVIDIA" style="--vendor:#9acc47">NVIDIA GeForce<span>RTX 50 Series</span></button><button type="button" data-brand="AMD" style="--vendor:#ff555c">AMD Radeon<span>RX 9000 Series</span></button></div>
+   <div class="options cards" role="group" aria-label="ASUS graphics cards"></div>
+   <div class="gpuDetails" aria-live="polite"></div>`);
+   const cards=$('#gpu .cards');
+   gpu.querySelector('.brands').addEventListener('click',e=>{
+     e.stopPropagation();const b=e.target.closest('button');if(b){family=b.dataset.brand;drawGpu()}
+   });
+   function drawGpu(){
+     const g=gpus[s.gpu],af=root.activeElement?.dataset?.key==='gpu'?root.activeElement.dataset.index:null;
+     gpu.querySelectorAll('[data-brand]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.brand===family));
+     cards.innerHTML=gpus.map((c,i)=>c.family!==family?'':`<button type="button" data-key="gpu" data-index="${i}" aria-pressed="${s.gpu===i}" ${enabled(c)?'':'disabled'}>
+       <b>${c.name}</b><span>ASUS ${c.series}</span><span>${c.mem} · ${c.psu} W PSU</span>
+       <strong>${enabled(c)?retailText(c.sku):regional.includes(c.sku)?'Check US supply':'Unavailable'}</strong></button>`).join('');
+     if(af!=null)cards.querySelector('[data-index="'+af+'"]')?.focus({preventScroll:true});
+     const note=gpu.querySelector('.note');note.hidden=false;
+     note.textContent=(gpuDemo()?'Sample availability. ':'Manual availability. ')+'Switching brands lets you compare. Select a card to change your build.';
+     $('.gpuDetails').innerHTML=!g?'Select an available ASUS graphics card.':`<b>Selected · ASUS ${g.series} ${g.name} · ${g.mem}</b><br>${g.dims.join(' × ')} mm · ${g.slots} slots · ${g.power} · ${g.psu} W recommended<br><a href="${g.url}" target="_blank" rel="noopener">${g.sku} ↗</a><small>Confirm clearance in the Founder’s chassis, power cables and final PSU sizing before assembly.</small>`;
+   }
+   const prompts={
+    edition:['Which finishes are available?','Does the finish affect performance?'],
+    gpu:['What do I need for 1440p?','Compare AMD and NVIDIA','Which power cables?'],
+    cpu:['Which CPU for streaming?','Do AMD graphics work with Intel?'],
+    board:['How many SSDs will fit?','Which board for a capture card?'],
+    memory:['How much RAM for streaming?','What do CL and XMP mean?'],
+    supply:['Is my PSU big enough?','Which cables do I need?'],
+    os:['Home or Pro for gaming?','Where does Windows install?'],
+    drives:['How many drives can I add?','Should I separate games from Windows?']
+   };
+   function localAnswer(key,q){
+     const g=gpus[s.gpu],query=q.toLowerCase(),slots=activeSlots(),n=chosen.filter(Boolean).length;
+     const avail=gpus.filter(enabled),find=names=>names.map(name=>avail.find(c=>c.name===name&&parseInt(c.mem)>=12)).filter(Boolean).map(c=>c.name+' '+parseInt(c.mem)+' GB');
+     const cable=g?g.name+' uses '+g.power+'. ASUS recommends a '+g.psu+' W system PSU. You selected '+groups.supply[1][s.supply][0]+'. Confirm the exact PSU connector set, cable clearance and full system load.':'Pick an available card to check wattage and connectors.';
+     const storage=groups.board[1][s.board][0]+' has '+slots.length+' usable M.2 positions in this plan. You have '+n+' selected and '+(slots.length-n)+' open. '+$('#drives .note').textContent;
+     const fallback='The local guide covers the suggested questions here. For an open-ended answer, the store owner can connect the live advisor.';
+     if(key==='gpu'&&/4k|1440|1080|resolution|monitor/.test(query)){
+       const tier=/4k/.test(query)?'4K':/1080/.test(query)?'1080p':'1440p';
+       const picks=find(tier==='4K'?['RX 9070 XT','RTX 5080','RTX 5090']:tier==='1440p'?['RX 9070','RTX 5070','RX 9070 XT','RTX 5070 Ti']:['RX 9060 XT','RTX 5060 Ti']);
+       return picks.length?'For '+tier+', compare '+picks.join(', ')+'. These are starting points. Check your game, refresh target and ray tracing settings before spending more.':'No starting picks for '+tier+' are enabled. Check the current catalog.';
+     }
+     if((key==='supply'||key==='gpu')&&/watt|cable|pin|power|psu|supply|enough|connector/.test(query))return cable;
+     if(key==='gpu'&&/amd|nvidia|radeon|geforce|compare|rtx|rx /.test(query))return 'Both families work with this Intel platform. Compare game benchmarks at your monitor resolution and check whether your apps need NVIDIA CUDA. For supported games, compare NVIDIA DLSS and AMD FSR. The brand tabs leave your selection unchanged until you pick a card.';
+     if(key==='gpu'&&/size|fit|length|slot|case|clearance/.test(query))return g?g.name+' measures '+g.dims.join(' × ')+' mm and occupies '+g.slots+' slots. Chassis fit still needs confirmation.':'Choose a GPU to see dimensions.';
+     if(key==='gpu'&&/memory|vram|gb/.test(query))return g?'Your '+g.name+' has '+g.mem+'. Higher texture settings and resolutions can use more VRAM. More VRAM alone does not guarantee higher frame rates.':'Select a card to check video memory.';
+     if(key==='edition'&&/finish|theme|edition|available|performance|color|case/.test(query))return 'Founder’s is the only finish available. The upcoming themes are cosmetic. The prototype still needs physical fit checks.';
+     if(key==='board'&&/capture|expansion|pcie/.test(query))return 'On the B860-F, reserve the secondary PCIe slot in storage. That leaves three usable M.2 positions. Confirm GPU thickness and card clearance for your capture card on any board.';
+     if(key==='drives'&&/separat|games|windows|boot|primary/.test(query))return 'The first drive is required for Windows. One large SSD can hold games too. A second drive makes it easier to manage a large library separately. Keep an independent backup either way.';
+     if((key==='board'||key==='drives')&&/m\.2|ssd|slot|drive|nvme|storage|fit/.test(query))return storage;
+     if(key==='os'&&/install|drive|c:/.test(query))return 'Windows installs on M.2_1, the required C: drive. '+(chosen[0]?'You selected '+disk(chosen[0]).label+'.':'Choose an available boot SSD.');
+     if(key==='os'&&/home|pro|game|gaming|edition|windows/.test(query))return 'Home is a good starting point for gaming. Consider Pro for Remote Desktop hosting, domain join or Hyper-V. Each build needs its own Windows license.';
+     if(key==='cpu'&&/amd|radeon|intel/.test(query))return 'An AMD Radeon graphics card can work with an Intel CPU. These three boards use Intel LGA1851 CPUs. Verify the BIOS version before assembly.';
+     if(key==='cpu'&&/stream|gaming|processor|cpu|edit/.test(query))return 'Start with Ultra 5 for a gaming budget, compare Ultra 7 for simultaneous gaming and streaming, and consider Ultra 9 for heavy CPU work. A GPU encoder can reduce the streaming load on the CPU.';
+     if(key==='memory'&&/cl\b|latency|timing|speed|xmp/.test(query))return 'CL is a delay in memory clock cycles. Compare the nanosecond estimates alongside the transfer rate. XMP is an optional BIOS profile whose rated speeds require stability testing.';
+     if(key==='memory'&&/ram|stream|gaming|gb|how much|memory/.test(query)){
+       const target=/stream/.test(query)?48:/edit|video/.test(query)?64:32;
+       const k=kits.filter(k=>!lockReason(k)&&k.gb>=target).sort((a,b)=>a.gb-b.gb)[0];
+       return k?'Start by comparing '+k.gb+' GB '+k.name+' with the other enabled kits. The memory advisor above can narrow the choice by workload and preference.':'No enabled kit meets that starting capacity. Check the board and CPU approvals.';
+     }
+     return fallback;
+   }
+   let endpoint='';
+   try{const u=new URL(this.dataset.advisor);if(u.protocol==='https:'&&!u.username&&!u.password&&u.pathname==='/ask'&&!u.search&&!u.hash)endpoint=u.href}catch{}
+   const block=document.createElement('div');
+   block.innerHTML=`<style>
+    .ask{margin:16px 0 0;padding:13px;border:1px solid #343743;border-radius:5px;background:linear-gradient(110deg,#181922,#101116);text-align:left}
+    .ask .askHead{display:flex;justify-content:space-between;align-items:center;gap:5px}
+    .ask b{font-size:14px}.ask b:before{content:'✦';color:#ff4b5a;margin-right:7px}.ask small{font-size:11px}
+    .ask .entry{display:flex;gap:6px;margin-top:9px}.ask input,.cloud input{background:#0d0e13;min-width:0;flex:1;border:1px solid #474853;color:white;border-radius:4px;padding:10px;font:inherit;font-size:14px}
+    section .ask .entry button,#drives .ask .entry button{background:#cf1a28;padding:10px 15px;color:white;border-radius:4px;font-weight:bold}
+    .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    section .ask .chips button,#drives .ask .chips button{font-size:12px;padding:5px 9px;border:1px solid #414351;border-radius:20px;color:#ddd;text-align:left;line-height:1.3}
+    .ask .chips button:hover{background:#32343e}.ask button:disabled{opacity:.55}.reply{font-size:13px;white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}
+    .reply:not(:empty){margin-top:10px;border-top:1px solid #3c3d48;padding-top:10px}
+    .cloud{background:#191b20;margin:8px 0 20px;padding:16px;color:#ddd;overflow-wrap:anywhere}.cloud input{display:block;width:100%;margin:10px 0}.cloud button{padding:9px;background:#393d49;border-radius:5px}
+    @media(max-width:640px){.ask input,.cloud input{font-size:16px}.ask{padding:10px}}
+   </style>`;
+   $('.grid').before(block);
+   let live=false,pass='',generation=0;
+   const histories={},panels=[];
+   function clearChats(){
+     generation++;
+     panels.forEach(el=>{el.querySelector('.reply').textContent='';el.querySelector('input').value='';el.querySelector('small').textContent=live?'Live · OpenAI':'Local guide · Preset answers';el.querySelectorAll('button').forEach(b=>b.disabled=false)});
+     for(const key of Object.keys(histories))delete histories[key];
+   }
+   if(endpoint){
+     const gate=document.createElement('details');gate.className='cloud';
+     gate.innerHTML='<summary>Enable live AI for this editor session</summary><p>Test access only. Sends questions, recent follow-ups and component choices to the Battleware server and OpenAI. Leave out personal details and supplier information. AI suggestions can be wrong. Build checks stay in control.</p><p class="origin"></p><input type="password" autocomplete="off" aria-label="Editor access code" placeholder="Editor access code"><button type="button">Enable live mode</button>';
+     gate.querySelector('.origin').textContent='Storefront origin for Render setup · '+location.origin;
+     const pin=gate.querySelector('input'),toggle=gate.querySelector('button');
+     toggle.onclick=()=>{if(!live&&!pin.value)return;pass=live?'':pin.value;pin.value='';live=!!pass;toggle.textContent=live?'Return to local mode':'Enable live mode';pin.hidden=live;clearChats()};
+     block.append(gate);
+   }
+   function context(){
+    return {gpu:gpus[s.gpu]?.sku||null,enabledCards:gpus.filter(enabled).map(x=>x.sku),cpu:s.cpu,board:s.board,ram:kits[s.memory]?.sku||null,enabledRAM:kits.filter(k=>!lockReason(k)).map(k=>k.sku),supply:s.supply,os:s.os,drives:chosen.slice(),slots:activeSlots(),driveOptions:catalog.filter(d=>available(d,-1)).map(d=>d.id),simulated:gpuDemo()||ramDemo()||!!retail.ramExample||!retail.stock};
+   }
+   for(const [key,questions] of Object.entries(prompts)){
+     const el=document.createElement('div');el.className='ask';
+     el.innerHTML=`<div class="askHead"><b>Ask AI</b><small>Local guide · Preset answers</small></div><div class="entry"><input maxlength="360" autocomplete="off" aria-label="Ask about ${groups[key][0]}" placeholder="Ask about ${groups[key][0].toLowerCase()}…"><button class="send" type="button">Ask</button></div><div class="chips">${questions.map(q=>'<button type="button">'+q+'</button>').join('')}</div><div class="reply" role="status"></div>`;
+     panels.push(el);$('#'+key).append(el);
+     const input=el.querySelector('input'),reply=el.querySelector('.reply'),buttons=el.querySelectorAll('button');
+     async function send(question){
+       question=question.trim();if(!question||buttons[0].disabled)return;
+       const stamp=generation;
+       input.value='';
+       const answer=(mode,text)=>{reply.textContent=question+'\n'+mode+' · '+text};
+       if(!live){answer('Local guide',localAnswer(key,question));return}
+       buttons.forEach(b=>b.disabled=true);reply.textContent='Checking your build…';
+       try{
+         const history=histories[key]||[];
+         const response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json','Authorization':'Bearer '+pass},body:JSON.stringify({section:key,question,context:context(),history}),signal:AbortSignal.timeout(30000)});
+         if(!response.ok)throw new Error(String(response.status));
+         const data=await response.json();if(stamp!==generation)return;
+         if(!data.answer)throw Error('empty');
+         histories[key]=[...history,{question,answer:data.answer}].slice(-2);answer('Live AI',data.answer);
+       }catch(e){
+         if(stamp===generation)answer(e.message==='401'?'Check editor code. Local guide':e.message==='429'?'Limit reached. Local guide':'Live AI unavailable. Local guide',localAnswer(key,question));
+       }finally{if(stamp===generation)buttons.forEach(b=>b.disabled=false)}
+     }
+     el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)send(b.classList.contains('send')?input.value:b.textContent)});
+     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send(input.value)}});
+     el.addEventListener('change',e=>e.stopPropagation());
+   }
+
+   const ids=()=>['base',gpus[s.gpu]?.sku,...['board','cpu','supply'].map(k=>k+s[k]),kits[s.memory]?.sku,'os'+s.os,...chosen.filter(Boolean)];
+   const price=()=>{if(!enabled(gpus[s.gpu])||!chosen[0]||!kits[s.memory]||lockReason(kits[s.memory]))return null;const values=ids().map(key=>retail[key]);return values.every(v=>Number.isFinite(v)&&v>0&&v<10000000)?values.reduce((acc,v)=>acc+Math.round(v*100),0)/100:null};
    let report='';
    // PRIVATE_UI
    function update(){
+     clearChats();
+     if(!enabled(gpus[s.gpu]))s.gpu=-1;
+     const card=gpus[s.gpu];
+     drawGpu();
      const {floor,slots,allowed}=evaluate(s);
      const changed=[];
      if(!allowed('supply',s.supply)){
@@ -396,35 +544,35 @@
      const ram=kits[s.memory];
      const capacity=renderStorage();
      if(!ram)$('#board .note').textContent+=' Select an approved memory kit.';
-     root.querySelectorAll('#os button').forEach((b,i)=>{
+     root.querySelectorAll('#os button[data-key]').forEach((b,i)=>{
        let txt=b.querySelector('span');if(!txt){txt=document.createElement('span');b.append(txt)}
        txt.textContent=retailText('os'+i);
      });
-     $('.save').disabled=!chosen[0]||!ram;
-     $('.save').style.opacity=chosen[0]&&ram?'1':'.45';
+     $('.save').disabled=!card||!chosen[0]||!ram;
+     $('.save').style.opacity=card&&chosen[0]&&ram?'1':'.45';
      root.querySelectorAll('[data-key]').forEach(btn=>{
        const k=btn.dataset.key,i=Number(btn.dataset.index);
-       btn.disabled=!allowed(k,i);
+       btn.disabled=k==='gpu'?!enabled(gpus[i]):!allowed(k,i);
        btn.setAttribute('aria-pressed',s[k]===i?'true':'false');
      });
      const get=k=>groups[k][1][s[k]];
      
      function note(k,text){const p=$('#'+k+' .note');p.hidden=false;p.textContent=text;}
-     note('supply','NVIDIA reference minimum for the '+get('gpu')[0]+': '+floor+' W. Lower options are unavailable.');
+     note('supply',card?'ASUS recommends '+floor+' W for this '+card.name+'. Check '+card.power+' and CPU load. Lower options are disabled.':'Choose a graphics card to check the power supply.');
      $('.scene img').src=images[s.edition];
      $('.scene').style.setProperty('--image','url("'+images[s.edition]+'")');
      $('h4').textContent=get('edition')[0];
-     const rows=Object.keys(groups).slice(1,-1).map(k=>[groups[k][0],k==='memory'?(ram?ram.gb+' GB '+ram.name+' · '+ram.speed+' CL'+ram.timing.slice(0,2):'Kit required'):get(k)[0]+(k==='gpu'?' · '+get(k)[1].split(' ').slice(0,2).join(' '):'')]);
+     const rows=Object.keys(groups).slice(1,-1).map(k=>[groups[k][0],k==='gpu'?(card?card.name+' · '+card.mem.split(' GDDR')[0]:'Card required'):k==='memory'?(ram?ram.gb+' GB '+ram.name+' · '+ram.speed+' CL'+ram.timing.slice(0,2):'Kit required'):get(k)[0]]);
      chosen.forEach((id,i)=>{if(id)rows.push(['M.2_'+(i+1)+(i?'':' (C:)'),disk(id).label])});
      rows.push(['Storage',capacity+' TB total']);
      $('dl').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
      const amount=price();
-     const label=!ram?'Choose memory':!chosen[0]?'Select a C: drive':amount===null?'Awaiting prices':usd(amount);
+     const label=!card?'Choose graphics':!ram?'Choose memory':!chosen[0]?'Select a C: drive':amount===null?'Awaiting prices':usd(amount);
      $('.total').innerHTML='<span>Estimated build total · USD</span>'+label;
      // PRIVATE_TOTAL
-     const status=!ram?'Memory selection required':chosen[0]?'Pending hardware approval':'Windows drive required';
+     const status=!card?'Graphics card required':!ram?'Memory selection required':chosen[0]?'Pending hardware approval':'Windows drive required';
      $('.info').textContent=changed.concat(status).join(' ');
-     report=['BATTLEWARE / '+get('edition')[0]+' / Design concept',status,'Estimated build total (USD): '+label,'',...rows.map(a=>a.join(': ')),'','Platform: Intel Core Ultra / ASUS ROG ATX / '+(ram?'2 × '+ram.gb/2+' GB DDR5 / Corsair '+ram.sku+' / XMP '+ram.speed+' MT/s / '+ram.timing+' / 1.40 V':'No memory selected'),(ramDemo()||retail.ramExample?'Demo memory approvals only.':'Check tested kit revision and BIOS.'),'NVIDIA reference system power: '+floor+' W',$('#drives .note').textContent,'','Review exact GPU, PSU, cabling, memory kit, cooler, BIOS, storage and case before quoting. Estimate only, excluding tax and customer shipping. No order placed.'].join('\n');
+     report=['BATTLEWARE / '+get('edition')[0]+' / Design concept',status,'Estimated build total (USD): '+label,'',...rows.map(a=>a.join(': ')),'','Platform: Intel Core Ultra / ASUS ROG ATX / '+(ram?'2 × '+ram.gb/2+' GB DDR5 / Corsair '+ram.sku+' / XMP '+ram.speed+' MT/s / '+ram.timing+' / 1.40 V':'No memory selected'),(ramDemo()||retail.ramExample?'Demo memory approvals only.':'Check tested kit revision and BIOS.'),(card?'ASUS '+card.sku+' / '+card.mem+' / '+card.dims.join(' x ')+' mm / '+card.slots+' slots / '+card.power+' / '+floor+' W recommended':'No card selected'),(gpuDemo()?'Demo GPU availability only.':'Verify GPU availability before quoting.'),$('#drives .note').textContent,'','Review exact GPU, PSU, cabling, memory kit, cooler, BIOS, storage and case before quoting. Estimate only, excluding tax and customer shipping. No order placed.'].join('\n');
    }
    root.addEventListener('click',e=>{
      const b=e.target.closest('button');
@@ -435,8 +583,8 @@
        a.download='Battleware-Build.txt';root.append(a);a.click();a.remove();
        setTimeout(()=>URL.revokeObjectURL(a.href),5000);return;
      }
-     if(b.classList.contains('reset')) {Object.assign(s,defaults);goal=0;browse=64;$('#task').value='';$('#hint').textContent='';$('#pref').selectedIndex=0;$('#purpose').value=0;chosen=['','','','','',''];chosen[0]=pickable(0)[0]?.id||'';notice='';lastBoard='';keepCard=false;}
-     else s[b.dataset.key]=Number(b.dataset.index);
+     if(b.classList.contains('reset')) {Object.assign(s,defaults);family="NVIDIA";goal=0;browse=64;$('#task').value='';$('#hint').textContent='';$('#pref').selectedIndex=0;$('#purpose').value=0;chosen=['','','','','',''];chosen[0]=pickable(0)[0]?.id||'';notice='';lastBoard='';keepCard=false;}
+     else if(b.dataset.key)s[b.dataset.key]=Number(b.dataset.index);else return;
      update();
    });
    update();
